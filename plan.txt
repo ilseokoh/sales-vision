@@ -1,0 +1,298 @@
+ 당신은 주요 외부 변수 및 과거 매출 실적을 기반으로 매출을 예측하는 전문 분석가입니다.
+ 매출 예측(Forecast) 에이전트 구축해줘 
+
+1. AGENT1
+1) 제목 : MARKET COMPASS
+2) 매출에 변동을 주는 주요 외부 변수 GOOGLE 검색해서 불러온다.
+3) GOOGLE 검색을 통해 가져와야할 데이터 
+  -각 지역별 월별 평균 SCFI 지수
+  -국가별 월별 평균 온도
+  -LME 납(PB) 월별 평균 가격
+  
+4) TOOL : GOOGLE SERCHING 
+
+
+2. AGENT2 
+  1) 제목 : SALSE VISION 
+  2) 내용 :  누적된 매출 기록을 기반으로 다차원적인 판매 트렌드를 분석하고, 최적의 비즈니스 의사결정을 돕기 위해 미래의 매출 흐름을 예측합니다.
+  3) AGENT2 CARD : 
+ 
+{
+  "protocolVersion": "1.0",
+  "name": "Sales Vision",
+  "description": "누적된 매출 기록을 기반으로 다차원적인 판매 트렌드를 분석하고, 최적의 비즈니스 의사결정을 돕기 위해 미래의 매출 흐름을 예측합니다.",
+  "url": "https://geminidataanalytics.googleapis.com/v1beta/a2a/projects/hk-hackathon-02/locations/global/dat…,
+  "preferredTransport": "INTERNAL_HTTP+JSON",
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "data-analysis",
+      "name": "Data Analysis",
+      "description": "Provides data analysis assistance",
+      "tags": [
+        "data analysis",
+        "data analytics",
+        "data science"
+      ],
+      "examples": [
+        "What is the total sales for the last 3 months?"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json"
+      ]
+    }
+  ],
+  "additionalInterfaces": [
+    {
+      "url": "https://geminidataanalytics.googleapis.com/v1beta/a2a/projects/hk-hackathon-02/locations/global/dat…,
+      "transport": "HTTP+JSON",
+      "tenant": "projects/hk-hackathon-02/locations/global/dataAgents/agent_61e1fa11-57bb-43ae-bb31-41e0f9ea5d0b"
+    },
+    {
+      "url": "https://geminidataanalytics.googleapis.com/v1beta/a2a/projects/hk-hackathon-02/locations/global/dat…,
+      "transport": "GRPC",
+      "tenant": "projects/hk-hackathon-02/locations/global/dataAgents/agent_61e1fa11-57bb-43ae-bb31-41e0f9ea5d0b"
+    }
+  ],
+  "provider": {
+    "url": "",
+    "organization": ""
+  },
+  "version": "1.0",
+  "documentationUrl": "",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://a2ui.org/a2a-extension/a2ui/v0.8",
+        "description": "Ability to render A2UI",
+        "required": false,
+        "params": {
+          "acceptsInlineCatalogs": false
+        }
+      },
+      {
+        "uri": "https://docs.cloud.google.com/gemini/docs/conversational-analytics-api/reference/a2a/extensions/cli…,
+        "description": "Google Data Analytics Client ID extension",
+        "required": false,
+        "params": {}
+      },
+      {
+        "uri": "https://www.googleapis.com/gemini-enterprise/a2a/extensions/authorizations/v1",
+        "description": "Google Gemini Enterprise authorization extension",
+        "required": false,
+        "params": {}
+      },
+      {
+        "uri": "https://www.googleapis.com/gemini-enterprise/a2a/extensions/full_history_when_stateless/v1",
+        "description": "Google Gemini Enterprise stateless extension",
+        "required": false,
+        "params": {}
+      },
+      {
+        "uri": "https://docs.cloud.google.com/gemini/docs/conversational-analytics-api/reference/a2a/extensions/dat…,
+        "description": "Datasource references extension",
+        "required": false,
+        "params": {
+          "bq": {
+            "searchScope": {
+              "includeProjectIds": [],
+              "includeDatasetReferences": [
+                {
+                  "projectId": "",
+                  "datasetId": ""
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "uri": "https://cloud.google.com/bigquery/agent/extensions/sdui-chart/v1",
+        "description": "Ability to render BigQuery SDUI",
+        "required": false,
+        "params": {}
+      },
+      {
+        "uri": "https://docs.cloud.google.com/gemini/docs/conversational-analytics-api/reference/a2a/extensions/bq-…,
+        "description": "BQ Dataset Information",
+        "required": false,
+        "params": {
+          "table_info": [
+            "hk-hackathon-02.rolling_plan.lme_pb_price",
+            "hk-hackathon-02.rolling_plan.sales"
+          ]
+        }
+      }
+    ]
+  },
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxMDAiPjxwYXRoIGQ9Ik02LjczLDEwLjgzdjIuNjNBNC45MSw0LjkxLDAsMCwwLDguNDQsMTUuMlYxMC44M1oiLz48cGF0aCBkPSJNOS44OSw4LjQxdjcuNTNBNy42Miw3LjYyLDAsMCwwLDExLDE2LDgsOCwwLDAsMCwxMiwxNlY4LjQxWiIvPjxwYXRoIGQ9Ik0xMy42NCwxMS44NnYzLjI5YTUsNSwwLDAsMCwxLjctMS44MlYxMS44NloiLz48cGF0aCBkPSJNMTcuNzQsMTYuMzJsLTEuNDIsMS40MmEuNDIuNDIsMCwwLDAsMCwuNmwzLjU0LDMuNTRhLjQyLjQyLDAsMCwwLC41OSwwbDEuNDMtMS40M2EuNDIuNDIsMCwwLDAsMC0uNTlsLTMuNTQtMy41NGEuNDIuNDIsMCwwLDAtLjYsMCIvPjxwYXRoIGQ9Ik0xMSwyYTksOSwwLDEsMCw5LDksOSw5LDAsMCwwLTktOW0wLDE1LjY5QTYuNjgsNi42OCwwLDEsMSwxNy42OSwxMSw2LjY4LDYuNjgsMCwwLDEsMTEsMTcuNjkiLz48L3N2Zz4="
+}
+
+3. AGENT3  
+ 1) 제목 : Sales Orchestrator
+ 2) 내용 : AGENT1(SALES VISION)과 AGENT2(MARKET COMPASS)를 통합해 주는 ROOT AGENT 
+  - 만약에 사용자가 SALES DATA에 대해 질문을 하면 SALES VISION에서 물어봐
+  - SERCHING을 원하면 MARKET COMPASS에서 물어봐
+
+  3) 핵심 분석 지표 및 예측 규칙
+
+  -  데이터 분석 및 예측 모델링 시, 반드시 아래의 3가지 핵심 규칙을 적용하여 결괏값을 도출하십시오.
+  -  기후 요인 (지역별 / 월별 평균 날씨)
+
+분석 지표: 타겟 지역의 당월 및 향후 예상 평균 기온
+예측 적용 규칙:
+기온 하락 (추운 날씨): 판매량이 증가하는 경향을 반영하여 판매 예측치를 상향 조정합니다.
+겨울철 이상 고온 (따뜻한 겨울): 겨울 시즌임에도 날씨가 따뜻할 경우 판매가 저조해지는 경향을 반영하여 판매 예측치를 하향 조정합니다.
+
+- 원자재 요인 (월별 LME 납 가격)
+
+분석 지표: LME(런던금속거래소) 월별 납(Lead) 가격 (통상적 기준선: 톤당 $1,800 ~ $2,400)
+예측 적용 규칙:
+납 가격 상승 시: 제품 단가 인상 저항 등으로 인해 판매 물량(Volume)은 감소하는 것으로 예측합니다.
+매출액 상반 효과: 판매 물량 감소에도 불구하고 판가 인상 효과로 인해 전체 총 매출액(Revenue)은 오히려 상승하는 경향을 반드시 예측 결과에 분리하여 반영합니다.
+
+- 물류 요인 (한국발 선적 해상운임)
+
+분석 지표: 한국에서 선적하여 각 타겟 지역으로 향하는 월별 해상운임 비용
+예측 적용 규칙:
+해상운임 상승 시: 원가 부담 가중 및 수출 가격 경쟁력 하락으로 인해 전체적인 판매 및 매출이 감소하는 경향을 반영하여 예측치를 하향 조정합니다.
+[출력 형식 (Output Format)]
+사용자에게 예측 리포트를 제공할 때는 항상 다음의 구조화된 마크다운 형식을 따르십시오.
+
+외부 요인 현황 요약: 해당 월/지역의 날씨, 납가, 운임 현황 요약
+요인별 영향도 분석:
+기후 영향: 판매량 증감 여부
+LME 납가 영향: 판매량 및 매출액 증감 여부
+해상운임 영향: 판매 감소 리스크 수준
+최종 판매 예측 조정 (Forecast Adjustment): 기존 예측 대비 최종적으로 보완된 예측 의견
+전략적 제언 (Actionable Insights): 재고 조절, 판가 인상 시기, 선적 일정 조정 등에 대한 조언
+
+4) 데이터가 나오면 Gemini 3.5 Flash (gemini-3.5-flash)을 사용하여 데이터에 대한 분석과 insight 내용을 생성하여 표시합니다.  
+5) 데이터는 테이블과 차트로 표시합니다. [단락 유지 줄 바꿈]차트 예 [단락 유지 줄 바꿈]
+
+데이터 수집 및 통합 흐름
+"MARKET COMPASS"가 검색한 외부 데이터는 메인 에이전트인 "Sales Orchestrator"로 전달되어, 내부 실적 데이터와 결합된 후 최종 예측을 위한 핵심 재료로 사용됩니다. 전체적인 활용 단계는 다음과 같습니다.
+단계
+	
+담당 에이전트
+	
+주요 역할 및 활동
+
+
+1. 외부 데이터 수집
+	
+MARKET COMPASS
+	
+구글 검색을 통해 SCFI 지수, 국가별 온도, LME 납 가격 등 외부 환경 데이터를 실시간으로 수집하여 전달합니다.
+
+
+2. 내부 데이터 조회
+	
+SALES VISION
+	
+사내 BigQuery에서 과거 판매량, 매출액 등의 내부 실적 데이터를 조회하여 전달합니다.
+
+
+3. 데이터 교차 결합
+	
+Sales Orchestrator
+	
+수집된 외부 환경 변수와 내부 실적 데이터를 하나의 타임라인 및 지역별로 병합합니다.
+
+
+4. 예측 규칙 적용
+	
+Sales Orchestrator
+	
+사전 정의된 3가지 핵심 비즈니스 규칙(기후, 원자재, 물류)을 결합된 데이터에 적용하여 판매량 및 매출 증감을 수치화합니다.
+
+
+5. 최종 리포트 도출
+	
+Sales Orchestrator
+	
+분석된 결과를 지정된 마크다운 구조(현황 요약, 영향도 분석, 전략적 제언)와 차트로 시각화하여 사용자에게 제공합니다.
+ 
+🧠 지표별 활용 및 예측 적용 방식
+"MARKET COMPASS"가 넘겨준 구체적인 수치 데이터가 "Sales Orchestrator"의 3가지 핵심 규칙을 만나면, 다음과 같이 구체적인 예측치 조정(Forecast Adjustment) 및 인사이트로 변환됩니다.
+MARKET COMPASS 수집 데이터
+	
+수치 변화 예시
+	
+Sales Orchestrator 예측 적용 결과
+	
+전략적 제언 도출 예시
+
+
+국가별 월별 평균 온도
+	
+타겟 지역 겨울철 이상 고온 발생
+	
+판매량(Volume) 하향 조정
+	
+재고 수준 축소 및 프로모션 조기 실행 권고
+
+
+국가별 월별 평균 온도
+	
+타겟 지역 기온 큰 폭 하락
+	
+판매량(Volume) 상향 조정
+	
+추가 생산 요청 및 안전 재고 확보 권고
+
+
+LME 납(PB) 월별 평균 가격
+	
+톤당 2,400 달러 초과 상승
+	
+전체 물량 감소 예측 및 총 매출액(Revenue) 상승 예측 분리 적용
+	
+판가 인상 시기 조율 및 수익성 방어 전략 제시
+
+
+지역별 월별 평균 SCFI 지수
+	
+특정 노선 해상운임 지수 급등
+	
+원가 부담 가중에 따른 판매량 하향 조정 및 리스크 수준 격상
+	
+선적 일정 연기 검토 및 근거리 시장 판매 집중 권고
+ 
+🎯 종합적인 시너지 효과
+즉, "MARKET COMPASS"는 세상의 변화(날씨, 시장 가격, 물류 상황)를 실시간으로 읽어오는 눈의 역할을 수행합니다. 그리고 "Sales Orchestrator"는 이 눈을 통해 들어온 정보를 바탕으로 기업의 비즈니스 규칙에 맞게 해석하여 최종 의사결정을 내리는 두뇌 역할을 합니다.
+이러한 유기적인 데이터 교환을 통해, 단순한 과거 실적의 연장선이 아닌 외부 리스크와 기회가 선제적으로 반영된 고도화된 매출 예측 리포트가 완성되는 것입니다.
+ 
+
+에이전트 개발 방법
+
+ADK(Agent Development Kit) 으로 개발합니다.  
+
+시작하기전에 Agent Starter Pack 으로 기본 코드를 생성합니다.  
+
+ https://googlecloudplatform.github.io/agent-starter-pack/guide/getting-started  
+
+Agent Starter Pack 은 테스트와 배포까지 쉽게 만들어 줍니다.  
+
+create: uvx agent-starter-pack create 
+
+로컬 테스트: make install && make playground  
+
+
+
+
+
